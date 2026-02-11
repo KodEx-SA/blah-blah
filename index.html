@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Love Notes - Create and share beautiful love letters, Valentine's cards, and romantic quotes this February">
+    <meta name="theme-color" content="#2E7D32">
+    <title>Love Notes - Spread Love This February</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Interactive Hearts on Click -->
+    <div class="interactive-hearts" id="interactiveHearts"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Love Notes</h1>
+        <p class="subtitle">Celebrate love this February</p>
+        
+        <div class="countdown">
+            <h2>Countdown to Valentine's Day</h2>
+            <div class="countdown-timer" id="countdown">
+                <div class="time-unit">
+                    <div class="time-value" id="days">0</div>
+                    <div class="time-label">Days</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="hours">0</div>
+                    <div class="time-label">Hours</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="minutes">0</div>
+                    <div class="time-label">Minutes</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="seconds">0</div>
+                    <div class="time-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">♥</div>
+    </section>
+
+    <!-- Love Letter Generator -->
+    <section id="letter-generator">
+        <h2 class="section-title">Love Letter Generator</h2>
+        <div class="letter-generator">
+            <button class="generate-btn" onclick="generateLetter()">Generate Love Letter</button>
+            <div class="letter-text" id="letterText">
+                Click the button above to generate a beautiful love letter...
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn copy-btn" onclick="copyLetter()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    Copy Letter
+                </button>
+                <button class="action-btn share-btn" onclick="shareLetter()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    Share Letter
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Card Maker -->
+    <section id="card-maker">
+        <h2 class="section-title">Create Your Valentine Card</h2>
+        <div class="card-maker">
+            <div class="card-input-section">
+                <div class="input-group">
+                    <label for="recipientName">To:</label>
+                    <input type="text" id="recipientName" placeholder="Enter their name..." oninput="updateCard()">
+                </div>
+                <div class="input-group">
+                    <label for="senderName">From:</label>
+                    <input type="text" id="senderName" placeholder="Your name..." oninput="updateCard()">
+                </div>
+            </div>
+            
+            <div class="valentine-card" id="valentineCard">
+                <div class="card-content">
+                    <div class="card-to" id="cardTo">To Someone Special</div>
+                    <div class="card-message">
+                        Happy Valentine's Day! ♥<br>
+                        May this day be filled with love, joy, and sweet moments.
+                    </div>
+                    <div class="card-from" id="cardFrom">With love</div>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn copy-btn" onclick="copyCard()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    Copy Card
+                </button>
+                <button class="action-btn share-btn" onclick="shareCard()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    Share Card
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Quotes -->
+    <section class="quotes-section" id="quotes">
+        <h2 class="section-title">Love Quotes</h2>
+        <div class="quote-container">
+            <div class="quote-text" id="quoteText">"Love is composed of a single soul inhabiting two bodies."</div>
+            <div class="quote-author" id="quoteAuthor">— Aristotle</div>
+            <div class="quote-nav">
+                <button class="quote-btn" onclick="previousQuote()">‹</button>
+                <button class="quote-btn" onclick="nextQuote()">›</button>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn copy-btn" onclick="copyQuote()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    Copy Quote
+                </button>
+                <button class="action-btn share-btn" onclick="shareQuote()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    Share Quote
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script src="main.js"></script>
+</body>
+</html>
